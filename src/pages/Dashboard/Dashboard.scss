@@ -1,0 +1,353 @@
+// المتغيرات الأساسية
+$primary-color: #264482;
+$secondary-color:#264482;
+$bg-light: #f8f9fc;
+$nav-bg: rgba(255, 255, 255, 0.95);
+$text-dark: #2b2d42;
+$text-muted: #8d99ae;
+$white: #ffffff;
+$danger: #ef233c;
+$success: #10b981;
+$radius: 14px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+/* --- تعريف الخطوط بشكل صحيح --- */
+
+/* الخط الخفيف - Light */
+@font-face {
+    font-family: 'Ghroob';
+    src: url('/fonts/itfGhroobArabic-Light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+/* الخط العادي - Regular */
+@font-face {
+    font-family: 'Ghroob';
+    src: url('/fonts/itfGhroobArabic-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* الخط العريض - Bold */
+@font-face {
+    font-family: 'Ghroob';
+    src: url('/fonts/itfGhroobArabic-Bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+/* --- تطبيق الخط على المشروع --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Ghroob', sans-serif !important; // استخدام !important لكسر خطوط النظام الافتراضية
+}
+
+.world-class-dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: $bg-light;
+    direction: rtl;
+    font-family: 'Ghroob', sans-serif;
+
+    // لضمان أن المدخلات والأزرار تستخدم نفس الخط
+    input, select, button, textarea {
+        font-family: 'Ghroob', sans-serif;
+    }
+    
+    // ... باقي الكود الخاص بك
+
+  // --- Navbar ---
+  .app-navbar {
+    height: 80px;
+    background: $nav-bg;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: $shadow-sm;
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      .logo-container {
+        width: 100px; height: 70px;
+        border-radius: 12px; overflow: hidden;
+        background: #faf8f8; border: 1px solid #eee;
+        img { width: 100%; height: 100%; object-fit: contain; }
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      .nav-item {
+        padding: 12px 20px; border: none; background: transparent;
+        color: $text-dark; font-weight: 600; cursor: pointer;
+        border-radius: $radius; transition: $transition;
+        display: flex; align-items: center; gap: 8px;
+        &:hover { background: rgba($primary-color, 0.05); }
+        &.active { color: $primary-color; background: rgba($primary-color, 0.1); }
+      }
+    }
+
+    .logout-btn {
+      padding: 10px 18px; background-color: #ef233c;
+      color: white; border: none; border-radius: $radius;
+      cursor: pointer; font-weight: 700; transition: $transition;
+      display: flex; align-items: center; gap: 8px;
+      &:hover { background: $danger; color: $white; transform: translateY(-2px); }
+    }
+  }
+
+  // --- Content ---
+  .main-content {
+    padding: 40px 5%;
+    .content-header {
+      margin-bottom: 35px;
+      h1 { color: $text-dark; font-size: 2.2rem; margin: 0; font-weight: 800; }
+      p { color: $text-muted; margin-top: 5px; font-size: 1.1rem; }
+    }
+
+    // --- Search Section Styles ---
+    .search-container {
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: center;
+        animation: fadeInUp 0.6s ease;
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            
+            .search-icon {
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: $primary-color;
+                font-size: 1.3rem;
+                z-index: 10;
+            }
+
+            .search-input {
+                width: 100%;
+                padding: 18px 60px 18px 25px;
+                border: 2px solid transparent;
+                border-radius: 20px;
+                background: $white;
+                box-shadow: $shadow-sm;
+                font-family: inherit;
+                font-size: 1.1rem;
+                color: $text-dark;
+                outline: none;
+                transition: $transition;
+
+                &::placeholder {
+                    color: $text-muted;
+                    font-weight: 500;
+                }
+
+                &:focus {
+                    border-color: rgba($primary-color, 0.4);
+                    box-shadow: 0 15px 30px rgba($primary-color, 0.1);
+                    background: #fff;
+                    
+                    ~ .search-icon {
+                        transform: translateY(-50%) scale(1.1);
+                    }
+                }
+            }
+
+            .search-stats {
+                position: absolute;
+                left: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: rgba($primary-color, 0.1);
+                color: $primary-color;
+                padding: 5px 12px;
+                border-radius: 10px;
+                font-size: 0.85rem;
+                font-weight:600;
+            }
+        }
+    }
+  }
+
+  // --- Dashboard Card & Forms ---
+  .dashboard-card {
+    background: $white; border-radius: 20px; padding: 35px;
+    box-shadow: $shadow-sm; margin-bottom: 40px;
+    border: 1px solid rgba(0,0,0,0.02);
+
+    h2 { font-size: 1.5rem; color: $text-dark; margin-bottom: 25px; display: flex; align-items: center; gap: 12px; }
+
+    .modern-form {
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        align-items: flex-end;
+
+        .form-group {
+          display: flex; flex-direction: column; gap: 8px;
+          label { font-size: 0.9rem; font-weight: 500; color: $primary-color; margin-right: 4px; }
+          
+          input, select {
+            padding: 14px; border: 2px solid #f1f3f5; border-radius: 12px;
+            outline: none; transition: $transition; background: #fafafa;
+            font-family: inherit; font-size: 0.95rem;
+            &:focus { border-color: $primary-color; background: #fff; box-shadow: 0 0 0 4px rgba($primary-color, 0.1); }
+          }
+
+          select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234361ee'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='C19 9l-7 7-7-7'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 12px center; background-size: 18px; padding-left: 40px; }
+
+          .file-input-label {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px; background: #fff; border: 2px dashed #cbd5e0;
+            border-radius: 12px; cursor: pointer; color: $text-muted; transition: $transition;
+            &:hover { border-color: $primary-color; color: $primary-color; background: rgba($primary-color, 0.02); }
+          }
+        }
+
+        .submit-btn {
+          height: 52px; background: $text-dark; color: white; border: none;
+          border-radius: 12px; font-weight: 700; cursor: pointer; transition: $transition;
+          &:hover { background: $primary-color; transform: translateY(-3px); box-shadow: 0 10px 20px rgba($primary-color, 0.2); }
+          
+          &.manager-btn {
+            background: $secondary-color;
+            &:hover { background: darken($secondary-color, 10%); }
+          }
+        }
+      }
+    }
+  }
+
+  // --- Employee Grid ---
+  .modern-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px; 
+  }
+  
+  .modern-emp-card {
+    background: $white; border-radius: 18px; overflow: hidden; box-shadow: $shadow-sm;
+    transition: $transition; animation: fadeInUp 0.5s ease backwards;
+    border: 1px solid rgba(0,0,0,0.03);
+
+    &:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+
+    .card-media { 
+        height: 150px; 
+        background: #fdfdfd; 
+        display: flex;          // تفعيل الفليكس للتوسيط
+        align-items: center;    // توسيط عمودي
+        justify-content: center; // توسيط أفقي
+        padding: 15px;
+        border-bottom: 1px solid #f8f9fa;
+        
+        img { 
+          max-width: 100%; 
+          max-height: 100%; 
+          object-fit: contain; 
+          border-radius: 12px;  // الريديوس المطلب للصورة
+        } 
+    }
+
+    .card-content {
+      padding: 18px; text-align: center;
+      h4 { margin: 0 0 6px; font-size: 1.2rem; color: $text-dark; }
+      .emp-job-badge { padding: 3px 12px; background: rgba($primary-color, 0.08); color: $primary-color; border-radius: 30px; font-weight: 700; font-size: 0.75rem; display: inline-block; margin-bottom: 10px; }
+      
+      .emp-dept {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        color: $text-muted; font-size: 0.85rem; margin-bottom: 12px;
+        svg { color: $primary-color; width: 14px; height: 14px; }
+      }
+
+      .emp-schedule { 
+        padding-top: 12px; border-top: 1px dashed #eee;
+        display: flex; justify-content: center; gap: 8px; color: $text-dark; font-weight: 600; font-size: 0.85rem;
+        svg { color: $text-muted; width: 14px; height: 14px; }
+      }
+    }
+
+    .card-actions {
+      display: flex; border-top: 1px solid #f8f9fa;
+      .card-action-btn {
+        flex: 1; padding: 12px; border: none; background: transparent; cursor: pointer; transition: $transition; font-weight: 700; font-size: 0.85rem;
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        &.edit { color: $primary-color; border-left: 1px solid #f8f9fa; &:hover { background: rgba($primary-color, 0.03); } }
+        &.delete-btn { color: $danger; &:hover { background: rgba($danger, 0.03); } }
+      }
+    }
+  }
+}
+
+// --- Modal System ---
+.custom-modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(8px);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 2000; padding: 20px;
+
+  .modal-container {
+    background: #fff; width: 100%; max-width: 480px; border-radius: 24px;
+    padding: 35px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    position: relative; animation: modalScale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    direction: rtl;
+
+    &.status-card {
+      text-align: center;
+      .status-icon { font-size: 4.5rem; margin-bottom: 20px; }
+      &.success { .status-icon { color: $success; } }
+      &.error { .status-icon { color: $danger; } }
+    }
+
+    &.delete-card {
+      text-align: center;
+      .warning-icon { font-size: 4.5rem; color: #f59e0b; margin-bottom: 20px; }
+    }
+
+    h3 { font-size: 1.6rem; color: $text-dark; margin-bottom: 12px; font-weight: 800; }
+    p { color: #64748b; line-height: 1.6; margin-bottom: 25px; font-size: 1rem; }
+
+    .modal-form {
+      .input-group {
+        display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px;
+        label { font-weight: 700; color: $primary-color; font-size: 0.9rem; }
+        input, select { 
+          padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; font-family: inherit;
+          &:focus { border-color: $primary-color; outline: none; background: #fff; }
+        }
+      }
+    }
+
+    .modal-buttons {
+      display: flex; gap: 12px; margin-top: 30px;
+      button {
+        flex: 1; padding: 14px; border-radius: 12px; font-weight: 700;
+        cursor: pointer; transition: 0.3s; border: none; font-size: 1rem;
+      }
+      .btn-cancel { background: #f1f5f9; color: #475569; &:hover { background: #e2e8f0; } }
+      .btn-confirm-delete { background: $danger; color: $white; &:hover { background: darken($danger, 10%); } }
+      .btn-save { background: $primary-color; color: $white; &:hover { background: $secondary-color; } }
+    }
+  }
+}
+
+@keyframes modalScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}

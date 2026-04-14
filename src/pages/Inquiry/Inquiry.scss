@@ -1,0 +1,161 @@
+.inquiry-container {
+  padding: 40px 5%;
+  background: #f8fafc;
+  min-height: 100vh;
+  direction: rtl;
+
+  /* الخطوط */
+  @font-face {
+    font-family: 'Ghroob';
+    src: url('/fonts/itfGhroobArabic-Bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Ghroob';
+    src: url('/fonts/itfGhroobArabic-Regular.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Ghroob';
+    src: url('/fonts/itfGhroobArabic-Light.otf') format('300');
+    font-weight: 300;
+    font-style: normal;
+  }
+
+  .inquiry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: 'Ghroob', sans-serif; 
+
+
+    h1 { color: #1e293b; display: flex; align-items: center; gap: 10px; font-size: 1.8rem; }
+    
+    .time-badge {
+      background:#264482;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 300;
+      box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+      font-family:'Ghroob', sans-serif; 
+;
+    }
+  }
+
+  .search-box {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    
+    .search-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+    
+    input {
+      width: 100%;
+      padding: 12px 45px 12px 15px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+      font-family:'Ghroob', sans-serif; 
+
+      &:focus { border-color: #4361ee; box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1); }
+    }
+  }
+
+  .stats-bar {
+    margin-bottom: 20px;
+    color: #64748b;
+    font-size: 1.1rem;
+    strong { color: #10b981; }
+  }
+
+  .inquiry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+    gap: 20px; 
+  }
+
+  .employee-status-card {
+    background: white;
+    border-radius: 18px; 
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border: 1px solid #f1f5f9;
+     font-family:'Ghroob', sans-serif; 
+     font-weight: 300;
+
+
+    &:hover { transform: translateY(-8px); }
+
+    .card-image {
+      height: 160px; 
+      position: relative;
+      background: #fdfdfd; 
+      display: flex;           // تفعيل الفليكس للتوسيط
+      align-items: center;     // توسيط عمودي
+      justify-content: center;  // توسيط أفقي
+      padding: 12px;           // مسافة جمالية حول الصورة
+      border-bottom: 1px solid #f1f5f9;
+      
+      img { 
+        max-width: 100%; 
+        max-height: 100%; 
+        object-fit: contain;   // الحفاظ على أبعاد الصورة الأصلية
+        border-radius: 12px;   // الريديوس الخاص بالصورة
+      } 
+      
+      .status-indicator {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid white;
+        z-index: 2;
+        &.online { background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }
+      }
+    }
+
+    .card-info {
+      padding: 15px; 
+      h3 { margin: 0 0 4px 0; color: #1e293b; font-size: 1.1rem; } 
+      .job-title { color: #4361ee; font-weight: 600; font-size: 0.85rem; margin-bottom: 12px; }
+      
+      .shift-details {
+        display: flex;
+        justify-content: space-between;
+        background: #f8fafc;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        .label { color: #64748b; }
+        .value { color: #1e293b; font-weight: bold; }
+      }
+    }
+
+    .card-footer {
+      padding: 12px 15px;
+      border-top: 1px solid #f1f5f9;
+      text-align: center;
+      .active-tag {
+        color: #10b981;
+        font-size: 0.75rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+}
