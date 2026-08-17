@@ -12,7 +12,6 @@ $radius: 14px;
 $transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 $shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
 
-/* --- تعريف الخطوط بشكل صحيح --- */
 
 /* الخط الخفيف - Light */
 @font-face {
@@ -58,7 +57,6 @@ body, html {
         font-family: 'Ghroob', sans-serif;
     }
     
-    // ... باقي الكود الخاص بك
 
   // --- Navbar ---
   .app-navbar {
